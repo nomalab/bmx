@@ -1,0 +1,13 @@
+diff --git a/libavformat/bmxenc.c b/libavformat/bmxenc.c
+index 5386792..f97caa9 100644
+--- a/libavformat/bmxenc.c
++++ b/libavformat/bmxenc.c
+@@ -223,7 +223,7 @@ static int bmx_interleave_get_packet(AVFormatContext *s, AVPacket *out, int flus
+     }
+ }
+ 
+-static int bmx_compare_timestamps(AVFormatContext *s, AVPacket *next, AVPacket *pkt)
++static int bmx_compare_timestamps(AVFormatContext *s, const AVPacket *next, const AVPacket *pkt)
+ {
+     BMXStreamContext *sc = s->streams[pkt->stream_index]->priv_data;
+     BMXStreamContext *sc2 = s->streams[next->stream_index]->priv_data;
